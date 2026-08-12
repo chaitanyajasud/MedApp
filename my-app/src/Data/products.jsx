@@ -1,0 +1,42 @@
+export const initialProducts = [
+  {
+    id: 'MED-101',
+    name: 'Paracetamol 500mg',
+    category: 'Pain Relief',
+    price: 45,
+    stock: 48,
+    expiry: '2025-08-01',
+  },
+  {
+    id: 'MED-102',
+    name: 'Amoxicillin 250mg',
+    category: 'Antibiotic',
+    price: 80,
+    stock: 22,
+    expiry: '2025-11-20',
+  },
+  {
+    id: 'MED-103',
+    name: 'Vitamin C 500mg',
+    category: 'Supplements',
+    price: 120,
+    stock: 90,
+    expiry: '2026-03-01',
+  },
+  {
+    id: 'MED-104',
+    name: 'Cough Syrup',
+    category: 'Cold & Flu',
+    price: 160,
+    stock: 15,
+    expiry: '2025-05-20',
+  },
+  {
+    id: 'MED-105',
+    name: 'Antacid Tablet',
+    category: 'Digestive',
+    price: 55,
+    stock: 30,
+    expiry: '2025-07-15',
+  },
+];

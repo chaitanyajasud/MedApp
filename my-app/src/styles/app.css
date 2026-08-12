@@ -1,0 +1,384 @@
+:root {
+  --bg: #f3f7fb;
+  --surface: #ffffff;
+  --surface-strong: #eef3f8;
+  --primary: #2f6fed;
+  --primary-dark: #1746c4;
+  --accent: #6c63ff;
+  --text: #263238;
+  --muted: #64748b;
+  --danger: #f05252;
+  --success: #16a34a;
+  --border: rgba(38, 50, 56, 0.12);
+  --shadow: 0 22px 45px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+  gap: 20px;
+  padding: 20px;
+}
+
+.csd {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100vh;
+}
+
+.top-menu {
+  width: 100%;
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 18px 24px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-title {
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.menu-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 14px;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  cursor: pointer;
+}
+
+.menu-item button:hover,
+.menu-item button:focus {
+  background: rgba(47, 111, 237, 0.12);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.menu-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f7fbff;
+  border: 1px solid rgba(47, 111, 237, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.icon-button:hover,
+.icon-button:focus {
+  background: rgba(47, 111, 237, 0.18);
+  transform: translateY(-1px);
+}
+
+.icon {
+  font-size: 1.1rem;
+}
+
+.sidebar {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.nav-item {
+  display: block;
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: var(--muted);
+  background: #f7fafd;
+  transition: all 180ms ease;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  background: rgba(47, 111, 237, 0.12);
+  color: var(--primary);
+}
+
+.main-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.85rem;
+}
+
+.topbar p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  margin: 0 0 20px;
+  font-size: 1.25rem;
+}
+
+.grid-2 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.table th,
+.table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.billing-table {
+  min-width: 0;
+  table-layout: auto;
+}
+
+.billing-table th,
+.billing-table td {
+  padding: 8px 8px;
+}
+
+.billing-table th:nth-child(2),
+.billing-table th:nth-child(3),
+.billing-table th:nth-child(4),
+.billing-table td:nth-child(2),
+.billing-table td:nth-child(3),
+.billing-table td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.billing-table td input {
+  max-width: 72px;
+}
+
+.billing-table th:first-child,
+.billing-table td:first-child {
+  min-width: 180px;
+}
+
+.billing-table th:last-child,
+.billing-table td:last-child {
+  width: 90px;
+}
+
+
+.table th {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.table td {
+  font-size: 0.95rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.badge.success {
+  background: rgba(22, 163, 74, 0.14);
+  color: var(--success);
+}
+
+.badge.danger {
+  background: rgba(240, 82, 82, 0.14);
+  color: var(--danger);
+}
+
+.form-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #f7fbff;
+  padding: 12px 14px;
+  color: var(--text);
+}
+
+.search-input {
+  width: 100%;
+}
+
+.field input:focus,
+.field select:focus,
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.12);
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.button,
+.button-secondary,
+.button-danger {
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.button {
+  background: var(--primary);
+  color: white;
+}
+
+.button-secondary {
+  background: #eef3f8;
+  color: var(--text);
+}
+
+.button-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.small-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
